@@ -1,0 +1,14 @@
+[project]
+name = "hipaa-doc-intake"
+version = "0.1.0"
+description = "HIPAA-compliant document intake + extraction for small medical practices. ON-PREM Qwen — patient PHI never leaves the clinic's network."
+requires-python = ">=3.11"
+dependencies = ["openai>=1.55.0", "click>=8.1.0", "pydantic>=2.9.0", "tenacity>=9.0.0", "Pillow>=11.0.0"]
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+[project.scripts]
+hipaadoc = "src.cli:cli"
